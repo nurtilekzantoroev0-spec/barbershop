@@ -54,6 +54,7 @@ ROOT_URLCONF = 'barbershop.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        "DIRS": [BASE_DIR / "templates"],
         'DIRS': [],
         'APP_DIRS': True,
         'OPTIONS': {
@@ -65,7 +66,8 @@ TEMPLATES = [
         },
     },
 ]
-
+STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 WSGI_APPLICATION = 'barbershop.wsgi.application'
 
 
@@ -125,3 +127,4 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+

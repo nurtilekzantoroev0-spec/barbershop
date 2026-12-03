@@ -1,9 +1,16 @@
 from datetime import timedelta
-
+from django.utils import timezone 
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import DateTimeRangeField, RangeBoundary, RangeOperators
+from django.db.models import Func, Q
 
 
+class TsTzRange(Func):
+    function = "TSTZRANGE"
+    output_field = DateTimeRangeField()
+    
 class Master(models.Model):
     name = models.CharField("Имя", max_length=100)
     phone = models.CharField("Телефон", max_length=20, blank=True)
@@ -68,7 +75,6 @@ class Schedule(models.Model):
             return f"{self.master} — {self.get_weekday_display()}: выходной"
         return f"{self.master} — {self.get_weekday_display()} {self.start_time}-{self.end_time}"
 
-
 class Appointment(models.Model):
     STATUS_CHOICES = [
         ("confirmed", "Подтверждена"),
@@ -80,10 +86,22 @@ class Appointment(models.Model):
     service = models.ForeignKey(Service, on_delete=models.CASCADE, related_name="appointments")
     client_name = models.CharField("Имя клиента", max_length=100)
     client_phone = models.CharField("Телефон клиента", max_length=20)
-    date = models.DateField("Дата")
-    start_time = models.TimeField("Время начала")
+    start_at = models.DateTimeField("Начало")
+    end_at = models.DateTimeField("Конец")
     status = models.CharField("Статус", max_length=20, choices=STATUS_CHOICES, default="confirmed")
     created_at = models.DateTimeField("Создана", auto_now_add=True)
 
     def __str__(self):
-        return f"{self.client_name} — {self.date} {self.start_time}"
+        return f"{self.client_name} — {timezone.localtime(self.start_at):%d.%m.%Y %H:%M}"
+
+    class Meta:
+        constraints = [
+            ExclusionConstraint(
+                name="no_overlapping_appointments",
+                expressions=[
+                    (TsTzRange("start_at", "end_at", RangeBoundary()), RangeOperators.OVERLAPS),
+                    ("master", RangeOperators.EQUAL),
+                ],
+                condition=~Q(status="cancelled"),
+            ),
+        ]

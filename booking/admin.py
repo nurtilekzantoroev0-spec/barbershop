@@ -28,6 +28,7 @@ class ScheduleAdmin(admin.ModelAdmin):
 
 @admin.register(Appointment)
 class AppointmentAdmin(admin.ModelAdmin):
-    list_display = ("client_name", "client_phone", "master", "service", "date", "start_time", "status")
-    list_filter = ("status", "master", "service", "date")
+    list_display = ("client_name", "client_phone", "master", "service", "start_at", "end_at", "status")
+    list_filter = ("status", "master", "service")
     search_fields = ("client_name", "client_phone")
+    date_hierarchy = "start_at"

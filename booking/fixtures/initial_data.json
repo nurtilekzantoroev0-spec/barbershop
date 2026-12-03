@@ -1,0 +1,561 @@
+[
+{
+  "model": "booking.master",
+  "pk": 1,
+  "fields": {
+    "name": "Саид Шарифов",
+    "phone": "+996708123321",
+    "is_active": true
+  }
+},
+{
+  "model": "booking.master",
+  "pk": 2,
+  "fields": {
+    "name": "Талантов Бектур",
+    "phone": "+996708200200",
+    "is_active": true
+  }
+},
+{
+  "model": "booking.master",
+  "pk": 3,
+  "fields": {
+    "name": "Джовид Алиев",
+    "phone": "+996708187187",
+    "is_active": true
+  }
+},
+{
+  "model": "booking.master",
+  "pk": 4,
+  "fields": {
+    "name": "Иван",
+    "phone": "+996555000001",
+    "is_active": true
+  }
+},
+{
+  "model": "booking.master",
+  "pk": 5,
+  "fields": {
+    "name": "Эдил",
+    "phone": "+996555000002",
+    "is_active": true
+  }
+},
+{
+  "model": "booking.master",
+  "pk": 6,
+  "fields": {
+    "name": "Дима",
+    "phone": "+996555000003",
+    "is_active": true
+  }
+},
+{
+  "model": "booking.service",
+  "pk": 1,
+  "fields": {
+    "name": "Удлинённая стрижка",
+    "duration": "01:00:00",
+    "price": "1000.00"
+  }
+},
+{
+  "model": "booking.service",
+  "pk": 2,
+  "fields": {
+    "name": "Классическая стрижка",
+    "duration": "01:00:00",
+    "price": "700.00"
+  }
+},
+{
+  "model": "booking.service",
+  "pk": 3,
+  "fields": {
+    "name": "Детская стрижка",
+    "duration": "01:00:00",
+    "price": "500.00"
+  }
+},
+{
+  "model": "booking.service",
+  "pk": 4,
+  "fields": {
+    "name": "Стрижка под насадку",
+    "duration": "01:00:00",
+    "price": "400.00"
+  }
+},
+{
+  "model": "booking.service",
+  "pk": 5,
+  "fields": {
+    "name": "Моделирование бороды",
+    "duration": "01:00:00",
+    "price": "800.00"
+  }
+},
+{
+  "model": "booking.service",
+  "pk": 6,
+  "fields": {
+    "name": "Oкрашивание волос",
+    "duration": "01:00:00",
+    "price": "700.00"
+  }
+},
+{
+  "model": "booking.service",
+  "pk": 7,
+  "fields": {
+    "name": "Удлиненная стрижка",
+    "duration": "01:00:00",
+    "price": "1000.00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 1,
+  "fields": {
+    "master": 1,
+    "weekday": 0,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "20:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 2,
+  "fields": {
+    "master": 1,
+    "weekday": 1,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "17:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 3,
+  "fields": {
+    "master": 1,
+    "weekday": 2,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "17:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 4,
+  "fields": {
+    "master": 1,
+    "weekday": 3,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "17:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 5,
+  "fields": {
+    "master": 1,
+    "weekday": 4,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "15:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 9,
+  "fields": {
+    "master": 2,
+    "weekday": 5,
+    "is_day_off": false,
+    "start_time": "14:00:00",
+    "end_time": "22:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 10,
+  "fields": {
+    "master": 2,
+    "weekday": 6,
+    "is_day_off": false,
+    "start_time": "14:00:00",
+    "end_time": "22:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 11,
+  "fields": {
+    "master": 2,
+    "weekday": 4,
+    "is_day_off": false,
+    "start_time": "14:00:00",
+    "end_time": "22:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 12,
+  "fields": {
+    "master": 2,
+    "weekday": 3,
+    "is_day_off": false,
+    "start_time": "16:00:00",
+    "end_time": "22:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 13,
+  "fields": {
+    "master": 2,
+    "weekday": 2,
+    "is_day_off": false,
+    "start_time": "16:00:00",
+    "end_time": "22:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 14,
+  "fields": {
+    "master": 3,
+    "weekday": 5,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "22:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 15,
+  "fields": {
+    "master": 3,
+    "weekday": 6,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "22:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 16,
+  "fields": {
+    "master": 3,
+    "weekday": 3,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "22:00:00",
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 17,
+  "fields": {
+    "master": 4,
+    "weekday": 0,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "13:00:00",
+    "break_end": "14:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 18,
+  "fields": {
+    "master": 4,
+    "weekday": 1,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "13:00:00",
+    "break_end": "14:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 19,
+  "fields": {
+    "master": 4,
+    "weekday": 2,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "13:00:00",
+    "break_end": "14:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 20,
+  "fields": {
+    "master": 4,
+    "weekday": 3,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "13:00:00",
+    "break_end": "14:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 21,
+  "fields": {
+    "master": 4,
+    "weekday": 4,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "13:00:00",
+    "break_end": "14:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 22,
+  "fields": {
+    "master": 4,
+    "weekday": 5,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "13:00:00",
+    "break_end": "14:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 23,
+  "fields": {
+    "master": 4,
+    "weekday": 6,
+    "is_day_off": true,
+    "start_time": null,
+    "end_time": null,
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 24,
+  "fields": {
+    "master": 5,
+    "weekday": 0,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "14:00:00",
+    "break_end": "15:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 25,
+  "fields": {
+    "master": 5,
+    "weekday": 1,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "14:00:00",
+    "break_end": "15:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 26,
+  "fields": {
+    "master": 5,
+    "weekday": 2,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "14:00:00",
+    "break_end": "15:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 27,
+  "fields": {
+    "master": 5,
+    "weekday": 3,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "14:00:00",
+    "break_end": "15:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 28,
+  "fields": {
+    "master": 5,
+    "weekday": 4,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "14:00:00",
+    "break_end": "15:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 29,
+  "fields": {
+    "master": 5,
+    "weekday": 5,
+    "is_day_off": false,
+    "start_time": "10:00:00",
+    "end_time": "19:00:00",
+    "break_start": "14:00:00",
+    "break_end": "15:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 30,
+  "fields": {
+    "master": 5,
+    "weekday": 6,
+    "is_day_off": true,
+    "start_time": null,
+    "end_time": null,
+    "break_start": null,
+    "break_end": null
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 31,
+  "fields": {
+    "master": 6,
+    "weekday": 0,
+    "is_day_off": false,
+    "start_time": "12:00:00",
+    "end_time": "21:00:00",
+    "break_start": "16:00:00",
+    "break_end": "17:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 32,
+  "fields": {
+    "master": 6,
+    "weekday": 1,
+    "is_day_off": false,
+    "start_time": "12:00:00",
+    "end_time": "21:00:00",
+    "break_start": "16:00:00",
+    "break_end": "17:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 33,
+  "fields": {
+    "master": 6,
+    "weekday": 2,
+    "is_day_off": false,
+    "start_time": "12:00:00",
+    "end_time": "21:00:00",
+    "break_start": "16:00:00",
+    "break_end": "17:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 34,
+  "fields": {
+    "master": 6,
+    "weekday": 3,
+    "is_day_off": false,
+    "start_time": "12:00:00",
+    "end_time": "21:00:00",
+    "break_start": "16:00:00",
+    "break_end": "17:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 35,
+  "fields": {
+    "master": 6,
+    "weekday": 4,
+    "is_day_off": false,
+    "start_time": "12:00:00",
+    "end_time": "21:00:00",
+    "break_start": "16:00:00",
+    "break_end": "17:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 36,
+  "fields": {
+    "master": 6,
+    "weekday": 5,
+    "is_day_off": false,
+    "start_time": "12:00:00",
+    "end_time": "21:00:00",
+    "break_start": "16:00:00",
+    "break_end": "17:00:00"
+  }
+},
+{
+  "model": "booking.schedule",
+  "pk": 37,
+  "fields": {
+    "master": 6,
+    "weekday": 6,
+    "is_day_off": true,
+    "start_time": null,
+    "end_time": null,
+    "break_start": null,
+    "break_end": null
+  }
+}
+]

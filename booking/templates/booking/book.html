@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запись в барбершоп</title>
+</head>
+<body>
+  <h1>Запись в барбершоп</h1>
+
+  <form method="get">
+    <p>
+      <label>Мастер:
+        <select name="master" required>
+          <option value="">— выберите —</option>
+          {% for m in masters %}
+          <option value="{{ m.id }}" {% if m.id|stringformat:"s" == master_id %}selected{% endif %}>{{ m.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>Услуга:
+        <select name="service" required>
+          <option value="">— выберите —</option>
+          {% for s in services %}
+          <option value="{{ s.id }}" {% if s.id|stringformat:"s" == service_id %}selected{% endif %}>{{ s.name }} — {{ s.price }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>Дата:
+        <input type="date" name="date" value="{{ date_value }}" min="{{ today }}" required>
+      </label>
+    </p>
+    <button type="submit">Показать свободное время</button>
+  </form>
+
+  {% if error %}
+    <p style="color: red;">{{ error }}</p>
+  {% endif %}
+
+  {% if slots is not None %}
+    <h2>Свободное время</h2>
+    {% if slots %}
+      <form method="get" action="{% url 'confirm' %}">
+        <input type="hidden" name="master" value="{{ master_id }}">
+        <input type="hidden" name="service" value="{{ service_id }}">
+        <input type="hidden" name="date" value="{{ date_value }}">
+        {% for slot in slots %}
+          <button type="submit" name="time" value="{{ slot|time:'H:i' }}">{{ slot|time:"H:i" }}</button>
+        {% endfor %}
+      </form>
+    {% else %}
+      <p>На эту дату свободного времени нет.</p>
+    {% endif %}
+  {% endif %}
+</body>
+</html>

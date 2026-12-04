@@ -87,3 +87,4 @@ def test_long_service_does_not_fit_after_break(master):
 def test_cancelled_appointment_does_not_block(master, service):
     book(master, service, at(10), at(11), status="cancelled")
     assert "10:00" in starts(get_free_slots(master, MONDAY, service))
+    

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подтверждение записи</title>
+</head>
+<body>
+  <h1>Подтверждение записи</h1>
+  <p>Мастер: {{ master.name }}</p>
+  <p>Услуга: {{ service.name }} ({{ service.price }})</p>
+  <p>Дата и время: {{ start_at|date:"d.m.Y" }} в {{ start_at|time:"H:i" }}</p>
+
+  {% if error %}
+    <p style="color: red;">{{ error }}</p>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="master" value="{{ master.id }}">
+    <input type="hidden" name="service" value="{{ service.id }}">
+    <input type="hidden" name="date" value="{{ start_at|date:'Y-m-d' }}">
+    <input type="hidden" name="time" value="{{ start_at|time:'H:i' }}">
+    <p><label>Имя: <input type="text" name="name" value="{{ data.name }}" required></label></p>
+    <p><label>Телефон: <input type="tel" name="phone" value="{{ data.phone }}" placeholder="+996555123456" required></label></p>
+    <button type="submit">Записаться</button>
+    <a href="{% url 'book' %}">Назад</a>
+  </form>
+</body>
+</html>

@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-9+g)5bglhj0^&f8uaff)1-h(7qrgz3nw_4@7&vm*air_n69yxn
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "10.31.61.243"]
 
 
 # Application definition
@@ -41,7 +41,13 @@ INSTALLED_APPS = [
     "booking",
     "accounts",
     "django.contrib.postgres",
+    'rest_framework',
+    'drf_spectacular',
 ]
+
+REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

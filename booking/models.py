@@ -5,6 +5,7 @@ from django.db import models
 from django.contrib.postgres.constraints import ExclusionConstraint
 from django.contrib.postgres.fields import DateTimeRangeField, RangeBoundary, RangeOperators
 from django.db.models import Func, Q
+from django.conf import settings 
 
 
 class TsTzRange(Func):
@@ -84,6 +85,13 @@ class Appointment(models.Model):
 
     master = models.ForeignKey(Master, on_delete=models.CASCADE, related_name="appointments")
     service = models.ForeignKey(Service, on_delete=models.CASCADE, related_name="appointments")
+    user = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="appointments",
+    )
     client_name = models.CharField("Имя клиента", max_length=100)
     client_phone = models.CharField("Телефон клиента", max_length=20)
     start_at = models.DateTimeField("Начало")

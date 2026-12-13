@@ -1,13 +1,15 @@
+{% load static %} 
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Запись в барбершоп</title>
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
 </head>
 <body>
   <h1>Запись в барбершоп</h1>
-
+<img class="hero" src="{% static 'booking/header.jpg' %}" alt="Инструменты барбера"> 
   <form method="get">
     <p>
       <label>Мастер:
@@ -44,7 +46,7 @@
   {% if slots is not None %}
     <h2>Свободное время</h2>
     {% if slots %}
-      <form method="get" action="{% url 'confirm' %}">
+      <form method="get" action="{% url 'confirm' %}" class="slots">
         <input type="hidden" name="master" value="{{ master_id }}">
         <input type="hidden" name="service" value="{{ service_id }}">
         <input type="hidden" name="date" value="{{ date_value }}">

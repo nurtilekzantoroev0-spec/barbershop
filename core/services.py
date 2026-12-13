@@ -49,7 +49,7 @@ class SlotUnavailable(Exception):
 
 
 @transaction.atomic
-def create_appointment(master, service, start_at, client_name, client_phone):
+def create_appointment(master, service, start_at, client_name, client_phone, user=None):
     # 1. Блокируем строку мастера: параллельные запросы к нему встанут в очередь
     #    до конца этой транзакции.
     Master.objects.select_for_update().get(pk=master.pk, is_active=True)
@@ -68,3 +68,17 @@ def create_appointment(master, service, start_at, client_name, client_phone):
         start_at=start_at,
         end_at=start_at + service.duration,
     )
+    
+    
+# @transaction.atomic
+# def create_appointment(master, service, start_at, client_name, client_phone, user=None):
+#     ...
+#     return Appointment.objects.create(
+#         master=master,
+#         service=service,
+#         user=user,
+#         client_name=client_name,
+#         client_phone=client_phone,
+#         start_at=start_at,
+#         end_at=start_at + service.duration,
+#     )

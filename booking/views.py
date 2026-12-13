@@ -1,13 +1,113 @@
 import datetime as dt
+import datetime
 
 from django.core.exceptions import ValidationError
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 from django.utils import timezone
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
 
 from accounts.models import phone_validator
 from core.services import SlotUnavailable, create_appointment, get_free_slots
+from rest_framework.generics import ListAPIView
+from .models import Appointment, Master, Service
+from .serializers import MasterSerializer, AppointmentSerializer, AppointmentCreateSerializer
+from drf_spectacular.utils import extend_schema, OpenApiParameter
 
-from .models import Master, Service
+class MyAppointmentsView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        appointments = (
+            Appointment.objects
+            .filter(user=request.user)
+            .select_related("master", "service")
+            .order_by("-start_at")
+        )
+        serializer = AppointmentSerializer(appointments, many=True)
+        return Response(serializer.data)
+    
+# class MyAppointmentsView(APIView):
+#     permission_classes = [IsAuthenticated]
+
+#     def get(self, request):
+#         appointments = Appointment.objects.filter(user=request.user).order_by("-start_at")
+#         return Response(AppointmentSerializer(appointments, many=True).data)
+
+class AppointmentDetailView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, pk):
+        appointment = get_object_or_404(Appointment, pk=pk)
+        appointment.status = "cancelled"
+        appointment.save(update_fields=["status"])
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    
+class AppointmentCancelView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, pk):
+        appointment = get_object_or_404(Appointment, pk=pk)
+
+        if appointment.user_id != request.user.id:
+            return Response({"detail": "Нельзя отменить чужую запись"}, status=status.HTTP_403_FORBIDDEN)
+
+        if appointment.status == "cancelled":
+            return Response({"detail": "Уже отменена"}, status=status.HTTP_400_BAD_REQUEST)
+
+        appointment.status = "cancelled"
+        appointment.save(update_fields=["status"])
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    
+class AppointmentCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        serializer = AppointmentCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            appointment = create_appointment(user=request.user, **serializer.validated_data)
+        except SlotUnavailable as e:
+            return Response({"detail": str(e)}, status=status.HTTP_409_CONFLICT)
+
+        return Response(AppointmentSerializer(appointment).data, status=status.HTTP_201_CREATED)
+    
+@extend_schema(
+    parameters=[
+        OpenApiParameter("date", str, description="Дата, формат ГГГГ-ММ-ДД, например 2026-12-15"),
+        OpenApiParameter("service", int, description="Номер услуги"),
+    ]
+)
+class MasterSlotsView(APIView): 
+    def get(self, request, pk):
+        master = get_object_or_404(Master, pk=pk, is_active=True)
+
+        date_str = request.query_params.get("date")
+        service_id = request.query_params.get("service")
+        if not date_str or not service_id or not service_id.isdigit():
+            return Response({"detail": "Нужны параметры date и service"}, status=400)
+
+        try:
+            date = datetime.date.fromisoformat(date_str)
+        except ValueError:
+            return Response({"detail": "date в формате ГГГГ-ММ-ДД"}, status=400)
+
+        service = get_object_or_404(Service, pk=service_id)
+        slots = get_free_slots(master, date, service)
+
+        return Response({
+            "date": date_str,
+            "slots": [timezone.localtime(s).strftime("%H:%M") for s in slots],
+        })
+
+
+class MasterListView(ListAPIView):
+    queryset = Master.objects.filter(is_active=True)
+    serializer_class = MasterSerializer
 
 
 def book(request):

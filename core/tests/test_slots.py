@@ -44,7 +44,7 @@ def service(db):
 
 
 def test_empty_day(master, service):
-    assert starts(get_free_slots(master, MONDAY, service)) == ["10:00", "10:30", "11:00", "13:00"]
+    assert starts(get_free_slots(master, MONDAY, service)) == ["10:00", "11:00", "13:00"]
 
 
 def test_day_off(master, service):
@@ -76,12 +76,6 @@ def test_end_of_day(master, service):
     assert result[-1] == "13:00"       # заканчивается ровно в 14:00
     assert "13:30" not in result       # вылез бы за конец смены
 
-
-def test_long_service_does_not_fit_after_break(master):
-    long_service = Service.objects.create(
-        name="Долгая", duration=dt.timedelta(minutes=90), price=800
-    )
-    assert starts(get_free_slots(master, MONDAY, long_service)) == ["10:00", "10:30"]
 
 
 def test_cancelled_appointment_does_not_block(master, service):

@@ -7,7 +7,7 @@ from django.db import transaction
 
 from booking.models import Appointment, Master, Schedule
 
-SLOT_STEP = timedelta(minutes=30)
+SLOT_STEP = timedelta(hours=1)
 
 
 def _aware(day, t):
@@ -62,6 +62,7 @@ def create_appointment(master, service, start_at, client_name, client_phone, use
     # 3. Создаём запись. Если проверка где-то ошиблась, констрейнт не пропустит.
     return Appointment.objects.create(
         master=master,
+        user=user,
         service=service,
         client_name=client_name,
         client_phone=client_phone,

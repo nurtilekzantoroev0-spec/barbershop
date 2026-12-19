@@ -13,24 +13,7 @@ MONDAY = dt.date(2030, 1, 7)
 
 def at(hour, minute=0):
     return timezone.make_aware(dt.datetime.combine(MONDAY, dt.time(hour, minute)))
-
-
-@pytest.fixture
-def master(db):
-    m = Master.objects.create(name="Тестовый")
-    # понедельник 10:00-14:00, перерыв 12:00-13:00
-    Schedule.objects.create(
-        master=m, weekday=0, start_time=dt.time(10), end_time=dt.time(14),
-        break_start=dt.time(12), break_end=dt.time(13),
-    )
-    return m
-
-
-@pytest.fixture
-def service(db):
-    return Service.objects.create(name="Стрижка", duration=dt.timedelta(hours=1), price=500)
-
-
+ 
 def book(master, service, start, name="Клиент"):
     return create_appointment(master, service, start, name, "+996555000000")
 

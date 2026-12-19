@@ -84,7 +84,7 @@ class AppointmentCreateView(APIView):
 )
 class MasterSlotsView(APIView): 
     def get(self, request, pk):
-        master = get_object_or_404(Master, pk=pk, is_active=True)
+        master = get_object_or_404(Master, pk=pk, is_active=True) 
 
         date_str = request.query_params.get("date")
         service_id = request.query_params.get("service")

@@ -6,23 +6,52 @@ Backend-сервис для записи клиентов к мастерам: �
 
 - Мастера, услуги, расписание (рабочие дни, перерывы, выходные)
 - Регистрация и вход, телефон клиента обязателен
-- Расчёт свободных слотов с учётом длительности услуги и уже существующих записей
+- Расчёт свободных слотов с учётом длительности услуги, перерывов и уже существующих записей
 - Запись через страницу `/book/`
 - Защита от двойной записи: `select_for_update` и ограничение в PostgreSQL (`ExclusionConstraint`)
-- REST API: `GET /api/masters/`, `GET /api/masters/{id}/slots/?date=...&service=...`
-- 16 тестов на pytest (слоты, запись, ограничение в БД, гонка двух потоков)
+- REST API:
+  - `GET /api/masters/`
+  - `GET /api/masters/{id}/slots/?date=...&service=...`
+  - `POST /api/appointments/` (занятое время даёт 409)
+  - `GET /api/my/appointments/` (только свои записи)
+  - `DELETE /api/appointments/{id}/` (отмена; чужую запись отменить нельзя, 403)
+- Документация API (Swagger): `/api/docs/`
+- 38 тестов на pytest, покрытие около 84%
+- Запуск одной командой через Docker
 
 ## Технологии
 
-Python, Django, Django REST Framework, PostgreSQL, pytest
+Python, Django, Django REST Framework, drf-spectacular, PostgreSQL, pytest, Docker, Docker Compose
 
 ## В планах
 
-- Swagger-документация API
 - Напоминания через Celery и Redis
-- Docker и деплой
+- Деплой
 
-## Запуск
+## Запуск через Docker
+
+Нужен установленный Docker Desktop.
+
+```
+git clone https://github.com/nurtilekzantoroev0-spec/barbershop.git
+cd barbershop
+docker compose up --build
+```
+
+После запуска откройте http://localhost:8000/api/docs/ (Swagger) или http://localhost:8000/book/.
+
+При запуске автоматически применяются миграции и загружаются демо-данные (мастера, услуги, расписание) из `booking/fixtures/demo_data.json`. Повторный запуск не создаёт дублей.
+```
+
+Чтобы войти в админку (`/admin/`), создайте администратора:
+
+```
+docker compose exec web python manage.py createsuperuser
+```
+
+Остановить проект: `docker compose down`.
+
+## Запуск без Docker
 
 1. Клонировать репозиторий и создать виртуальное окружение
 2. Установить зависимости: `pip install -r requirements.txt`

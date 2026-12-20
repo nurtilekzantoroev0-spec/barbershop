@@ -19,6 +19,7 @@ services:
     ports:
       - "8000:8000"
     environment:
+      DEBUG: "True"
       DB_NAME: barbershop
       DB_USER: postgres
       DB_PASSWORD: ${DB_PASSWORD:-postgres}
@@ -28,6 +29,5 @@ services:
     depends_on:
       db:
         condition: service_healthy
-
 volumes:
   postgres_data:

@@ -26,7 +26,9 @@ label {
 }
 
 select,
-input[type="date"] {
+input[type="date"],
+input[type="text"],
+input[type="tel"] {
     display: block;
     width: 100%;
     margin-top: 6px;
@@ -40,7 +42,9 @@ input[type="date"] {
 }
 
 select:focus,
-input[type="date"]:focus {
+input[type="date"]:focus,
+input[type="text"]:focus,
+input[type="tel"]:focus {
     outline: none;
     border-color: var(--accent);
 }
@@ -77,4 +81,111 @@ button:hover {
 
 .slots button {
     padding: 14px 0;
+}
+
+/* ==== Страница подтверждения ==== */
+
+.hero-wrap {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.hero-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details {
+    background: #2a2826;
+    border: 1px solid #3d3a37;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+}
+
+.details p {
+    margin: 0 0 10px;
+}
+
+.details p:last-child {
+    margin-bottom: 0;
+}
+
+.details .label {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.error {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.back-link {
+    color: var(--text);
+    opacity: 0.65;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: opacity 0.2s;
+}
+
+.back-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* ==== Страница "Вы записаны" ==== */
+
+
+.hero-wrap.done-hero {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    aspect-ratio: 736 / 717;
+    margin: 0 auto 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #2a2826;
+}
+
+.hero-wrap.done-hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #1c1b1a;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: filter 0.2s;
+}
+
+.btn-link:hover {
+    filter: brightness(1.1);
 }

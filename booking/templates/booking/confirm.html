@@ -1,18 +1,27 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Подтверждение записи</title>
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
 </head>
 <body>
   <h1>Подтверждение записи</h1>
-  <p>Мастер: {{ master.name }}</p>
-  <p>Услуга: {{ service.name }} ({{ service.price }})</p>
-  <p>Дата и время: {{ start_at|date:"d.m.Y" }} в {{ start_at|time:"H:i" }}</p>
+
+  <div class="hero-wrap">
+  <img src="{% static 'booking/barber2.jpg' %}" alt="Ноты барбера">
+</div>
+
+  <div class="details">
+    <p><span class="label">Мастер:</span> {{ master.name }}</p>
+    <p><span class="label">Услуга:</span> {{ service.name }} ({{ service.price }})</p>
+    <p><span class="label">Дата и время:</span> {{ start_at|date:"d.m.Y" }} в {{ start_at|time:"H:i" }}</p>
+  </div>
 
   {% if error %}
-    <p style="color: red;">{{ error }}</p>
+    <p class="error">{{ error }}</p>
   {% endif %}
 
   <form method="post">
@@ -21,10 +30,21 @@
     <input type="hidden" name="service" value="{{ service.id }}">
     <input type="hidden" name="date" value="{{ start_at|date:'Y-m-d' }}">
     <input type="hidden" name="time" value="{{ start_at|time:'H:i' }}">
-    <p><label>Имя: <input type="text" name="name" value="{{ data.name }}" required></label></p>
-    <p><label>Телефон: <input type="tel" name="phone" value="{{ data.phone }}" placeholder="+996555123456" required></label></p>
-    <button type="submit">Записаться</button>
-    <a href="{% url 'book' %}">Назад</a>
+
+    <p>
+      <label>Имя:</label>
+      <input type="text" name="name" value="{{ data.name }}" required>
+    </p>
+
+    <p>
+      <label>Телефон:</label>
+      <input type="tel" name="phone" value="{{ data.phone }}" placeholder="+996555123456" required>
+    </p>
+
+    <div class="actions">
+      <button type="submit">Записаться</button>
+      <a href="{% url 'book' %}" class="back-link">Назад</a>
+    </div>
   </form>
 </body>
 </html>

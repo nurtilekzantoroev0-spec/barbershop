@@ -19,6 +19,14 @@ Backend-сервис для записи клиентов к мастерам: �
 - 38 тестов на pytest, покрытие около 84%
 - Запуск одной командой через Docker
 
+## API и Swagger
+
+![Общий список эндпоинтов](docs/swagger-overview.png)
+
+Защита от двойного бронирования — при попытке записаться на занятое время API возвращает `409 Conflict`:
+
+![Ответ 409 на занятый слот](docs/swagger-409.png)
+
 ## Технологии
 
 Python, Django, Django REST Framework, drf-spectacular, PostgreSQL, pytest, Docker, Docker Compose

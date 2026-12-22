@@ -62,6 +62,7 @@ class AppointmentCancelView(APIView):
         appointment.save(update_fields=["status"])
         return Response(status=status.HTTP_204_NO_CONTENT)
     
+@extend_schema(request=AppointmentCreateSerializer)    
 class AppointmentCreateView(APIView):
     permission_classes = [IsAuthenticated]
 

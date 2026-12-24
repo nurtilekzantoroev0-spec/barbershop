@@ -71,15 +71,3 @@ def create_appointment(master, service, start_at, client_name, client_phone, use
     )
     
     
-# @transaction.atomic
-# def create_appointment(master, service, start_at, client_name, client_phone, user=None):
-#     ...
-#     return Appointment.objects.create(
-#         master=master,
-#         service=service,
-#         user=user,
-#         client_name=client_name,
-#         client_phone=client_phone,
-#         start_at=start_at,
-#         end_at=start_at + service.duration,
-#     )

@@ -8,6 +8,7 @@ from .views import MasterListView, MasterSlotsView
 from .views import (
     AppointmentCreateView,
     MyAppointmentsView,
+    ReviewCreateView,
 )
 
 urlpatterns = [
@@ -21,6 +22,7 @@ urlpatterns = [
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("", RedirectView.as_view(url="/book/", permanent=False), name="home"),
+    path("api/reviews/", ReviewCreateView.as_view(), name="review-create"),
 ]
 
 

@@ -4,14 +4,18 @@ import datetime
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render, get_object_or_404
 from django.utils import timezone
+from django.db.models import Avg, Count
+
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
+from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiResponse
 
 from accounts.models import phone_validator
 from core.services import SlotUnavailable, create_appointment, get_free_slots
+from .serializers import ReviewSerializer
 from rest_framework.generics import ListAPIView
 from .models import Appointment, Master, Service
 from .serializers import MasterSerializer, AppointmentSerializer, AppointmentCreateSerializer
@@ -107,12 +111,20 @@ class MasterSlotsView(APIView):
 
 
 class MasterListView(ListAPIView):
-    queryset = Master.objects.filter(is_active=True)
     serializer_class = MasterSerializer
+
+    def get_queryset(self):
+        return Master.objects.filter(is_active=True).annotate(
+            rating=Avg("reviews__rating"),
+            reviews_count=Count("reviews"),
+        )
 
 
 def book(request):
-    masters = Master.objects.filter(is_active=True)
+    masters = Master.objects.filter(is_active=True).annotate(
+        rating=Avg("reviews__rating"),
+        reviews_count=Count("reviews"),
+    )
     services = Service.objects.all()
 
     master_id = request.GET.get("master", "")
@@ -177,7 +189,8 @@ def confirm(request):
             if not name:
                 raise ValidationError("Введите имя.")
             phone_validator(phone)
-            create_appointment(master, service, start_at, name, phone)
+            user = request.user if request.user.is_authenticated else None
+            create_appointment(master, service, start_at, name, phone, user=user)
         except ValidationError as e:
             context["error"] = e.messages[0]
         except SlotUnavailable:
@@ -186,3 +199,40 @@ def confirm(request):
             return render(request, "booking/done.html", context)
 
     return render(request, "booking/confirm.html", context)
+
+
+def normalize_phone(p):
+    return "".join(ch for ch in p if ch.isdigit())
+
+
+@extend_schema(
+    request=ReviewSerializer,
+    responses={
+        201: OpenApiResponse(response=ReviewSerializer, description="Отзыв создан"),
+        400: OpenApiResponse(description="Неверные данные или отзыв уже оставлен"),
+        403: OpenApiResponse(description="Запись чужая или телефон не совпадает с записью"),
+    },
+)
+class ReviewCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        serializer = ReviewSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        appointment = serializer.validated_data["appointment"]
+        phone = serializer.validated_data["client_phone"]
+
+        if appointment.user_id != request.user.id:
+            return Response({"detail": "Это не ваша запись"}, status=status.HTTP_403_FORBIDDEN)
+
+        if normalize_phone(appointment.client_phone) != normalize_phone(phone):
+            return Response({"detail": "Телефон не совпадает с записью"}, status=status.HTTP_403_FORBIDDEN)
+
+        if appointment.status != "completed":
+            return Response({"detail": "Отзыв можно оставить только после выполненной записи"}, status=status.HTTP_400_BAD_REQUEST)
+
+        if hasattr(appointment, "review"):
+            return Response({"detail": "Отзыв уже оставлен"}, status=status.HTTP_400_BAD_REQUEST)
+
+        serializer.save(master=appointment.master)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)

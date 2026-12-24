@@ -113,3 +113,25 @@ class Appointment(models.Model):
                 condition=~Q(status="cancelled"),
             ),
         ]
+
+class Review(models.Model):
+    appointment = models.OneToOneField(
+        Appointment, on_delete=models.CASCADE, related_name="review"
+    )
+    master = models.ForeignKey(
+        Master, on_delete=models.CASCADE, related_name="reviews"
+    )
+    rating = models.PositiveSmallIntegerField("Оценка")
+    text = models.TextField("Текст", blank=True)
+    created_at = models.DateTimeField("Создан", auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(rating__gte=1) & models.Q(rating__lte=5),
+                name="review_rating_1_5",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.master} — {self.rating}"

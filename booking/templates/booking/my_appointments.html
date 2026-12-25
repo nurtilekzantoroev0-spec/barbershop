@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои записи</title>
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
+</head>
+<body>
+  <h1>Мои записи</h1>
+
+   {% for a in appointments %}
+    <div class="details">
+      <p><span class="label">Мастер:</span> {{ a.master.name }}</p>
+      <p><span class="label">Услуга:</span> {{ a.service.name }}</p>
+      <p><span class="label">Дата и время:</span> {{ a.start_at|date:"d.m.Y" }} в {{ a.start_at|time:"H:i" }}</p>
+      <p><span class="label">Статус:</span> {{ a.get_status_display }}</p>
+
+      {% if a.status == "completed" %}
+        {% if a.review %}
+          <p>Отзыв оставлен: {{ a.review.rating }}/5</p>
+        {% else %}
+          <a href="{% url 'review-page' a.id %}" class="btn-link">Оставить отзыв</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% empty %}
+    <p>У вас пока нет записей.</p>
+  {% endfor %}
+
+  <div class="actions">
+    <a href="{% url 'book' %}" class="btn-link">Записаться ещё</a>
+  </div>
+</body>
+</html>

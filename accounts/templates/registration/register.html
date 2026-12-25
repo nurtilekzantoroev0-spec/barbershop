@@ -1,10 +1,57 @@
-<style>
-  .errorlist { color: #c00; font-weight: bold; }
-</style>
-<h1>Регистрация</h1>
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Зарегистрироваться</button>
-</form>
-<a href="{% url 'login' %}">Уже есть аккаунт</a>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация</title>
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <h1 class="auth-title">Регистрация</h1>
+
+    {% if form.errors %}
+      <div class="error">
+        {{ form.non_field_errors }}
+        {% for field in form %}
+          {% for error in field.errors %}
+            <div>{{ error }}</div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">Имя пользователя</label>
+        {{ form.username }}
+      </div>
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">Email</label>
+        {{ form.email }}
+      </div>
+      <div class="field">
+        <label for="{{ form.password1.id_for_label }}">Пароль</label>
+        {{ form.password1 }}
+      </div>
+      <div class="field">
+        <label for="{{ form.password2.id_for_label }}">Подтверждение пароля</label>
+        {{ form.password2 }}
+      </div>
+      {% if form.phone %}
+      <div class="field">
+        <label for="{{ form.phone.id_for_label }}">Телефон</label>
+        {{ form.phone }}
+      </div>
+      {% endif %}
+      <button type="submit" class="btn-auth">Зарегистрироваться</button>
+    </form>
+
+    <p class="auth-link">
+      Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a>
+    </p>
+  </div>
+</body>
+</html>

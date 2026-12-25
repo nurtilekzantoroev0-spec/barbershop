@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оставить отзыв</title>
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
+</head>
+<body>
+  <h1>Оставить отзыв</h1>
+
+  <div class="details">
+    <p><span class="label">Мастер:</span> {{ appointment.master.name }}</p>
+    <p><span class="label">Дата и время:</span> {{ appointment.start_at|date:"d.m.Y" }} в {{ appointment.start_at|time:"H:i" }}</p>
+  </div>
+
+  {% if error %}<p>{{ error }}</p>{% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <p>
+      <label>Оценка:
+        <select name="rating">
+          <option value="">Выберите</option>
+          <option value="5">5</option>
+          <option value="4">4</option>
+          <option value="3">3</option>
+          <option value="2">2</option>
+          <option value="1">1</option>
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>Отзыв:<br>
+        <textarea name="text" rows="4"></textarea>
+      </label>
+    </p>
+    <button type="submit">Отправить</button>
+  </form>
+
+  <div class="actions">
+    <a href="{% url 'my-appointments' %}" class="btn-link">Назад к записям</a>
+  </div>
+</body>
+</html>

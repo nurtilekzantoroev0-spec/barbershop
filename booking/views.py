@@ -5,7 +5,8 @@ from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render, get_object_or_404
 from django.utils import timezone
 from django.db.models import Avg, Count
-
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -17,7 +18,7 @@ from accounts.models import phone_validator
 from core.services import SlotUnavailable, create_appointment, get_free_slots
 from .serializers import ReviewSerializer
 from rest_framework.generics import ListAPIView
-from .models import Appointment, Master, Service
+from .models import Appointment, Master, Service, Review
 from .serializers import MasterSerializer, AppointmentSerializer, AppointmentCreateSerializer
 from drf_spectacular.utils import extend_schema, OpenApiParameter
 
@@ -236,3 +237,40 @@ class ReviewCreateView(APIView):
 
         serializer.save(master=appointment.master)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+    
+
+
+@login_required
+def my_appointments_page(request):
+    appointments = (
+        Appointment.objects
+        .filter(user=request.user)
+        .select_related("master", "service", "review")
+        .order_by("-start_at")
+    )
+    return render(request, "booking/my_appointments.html", {"appointments": appointments})
+
+def review_page(request, appointment_id):
+    appointment = get_object_or_404(Appointment, id=appointment_id, user=request.user)
+
+    if appointment.status != "completed" or hasattr(appointment, "review"):
+        return redirect("my-appointments")
+
+    error = None
+    if request.method == "POST":
+        try:
+            rating = int(request.POST.get("rating", ""))
+        except ValueError:
+            rating = 0
+
+        if 1 <= rating <= 5:
+            Review.objects.create(
+                appointment=appointment,
+                master=appointment.master,
+                rating=rating,
+                text=request.POST.get("text", "").strip(),
+            )
+            return redirect("my-appointments")
+        error = "Выберите оценку от 1 до 5"
+
+    return render(request, "booking/review_form.html", {"appointment": appointment, "error": error})

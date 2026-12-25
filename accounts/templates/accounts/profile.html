@@ -1,6 +1,31 @@
-<h1>Привет, {{ user.username }}</h1>
-<p>Телефон: {{ user.profile.phone }}</p>
-<form method="post" action="{% url 'logout' %}">
-  {% csrf_token %}
-  <button type="submit">Выйти</button>
-</form> 
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль</title>
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
+</head>
+<body class="profile-body">
+  <div class="profile-card">
+    <h1>Привет, {{ user.username }}</h1>
+
+    <div class="details">
+      <p><span class="label">Телефон:</span> {{ user.profile.phone|default:"не указан" }}</p>
+    </div>
+
+    <div class="actions">
+      <a href="{% url 'book' %}" class="btn-link">Записаться</a>
+      <a href="{% url 'my-appointments' %}" class="back-link">Мои записи</a>
+    </div>
+
+    <form method="post" action="{% url 'logout' %}" style="margin-top: 20px;">
+      {% csrf_token %}
+      <button type="submit" class="back-link" style="background:none; border:none; padding:0; cursor:pointer;">
+        Выйти
+      </button>
+    </form>
+  </div>
+</body>
+</html>

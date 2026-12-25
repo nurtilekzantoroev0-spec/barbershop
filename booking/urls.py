@@ -1,10 +1,10 @@
 from django.urls import path
 
 from . import views
-from .views import AppointmentCreateView, MyAppointmentsView, AppointmentCancelView
+from .views import AppointmentCreateView, MyAppointmentsView, AppointmentCancelView, review_page
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from django.views.generic import RedirectView
-from .views import MasterListView, MasterSlotsView
+from .views import MasterListView, MasterSlotsView, my_appointments_page
 from .views import (
     AppointmentCreateView,
     MyAppointmentsView,
@@ -23,6 +23,8 @@ urlpatterns = [
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("", RedirectView.as_view(url="/book/", permanent=False), name="home"),
     path("api/reviews/", ReviewCreateView.as_view(), name="review-create"),
+    path("my/", my_appointments_page, name="my-appointments"),
+    path("review/<int:appointment_id>/", review_page, name="review-page"),
 ]
 
 

@@ -11,16 +11,40 @@ Backend-сервис для записи клиентов к мастерам: �
 - Регистрация и вход, телефон клиента обязателен
 - Расчёт свободных слотов с учётом длительности услуги, перерывов и уже существующих записей
 - Запись через страницу `/book/`
+- Страница «Мои записи» (`/my/`): список своих записей и кнопка «Оставить отзыв» у выполненных
+- Отзывы о мастерах: оценка 1-5, один отзыв на выполненную запись, средний рейтинг и количество отзывов в списке мастеров
 - Защита от двойной записи: `select_for_update` и ограничение в PostgreSQL (`ExclusionConstraint`)
 - REST API:
-  - `GET /api/masters/`
+  - `GET /api/masters/` (с рейтингом и количеством отзывов)
   - `GET /api/masters/{id}/slots/?date=...&service=...`
   - `POST /api/appointments/` (занятое время даёт 409)
   - `GET /api/my/appointments/` (только свои записи)
   - `DELETE /api/appointments/{id}/` (отмена; чужую запись отменить нельзя, 403)
+  - `POST /api/reviews/` (только после выполненной записи, только свою)
 - Документация API (Swagger): `/api/docs/`
-- 38 тестов на pytest, покрытие около 84%
+- 57 тестов на pytest, покрытие около ПРОЦЕНТ% 88%
 - Запуск одной командой через Docker
+
+## Страницы клиента
+
+Запись на удобное время:
+
+![Страница записи](docs/page-book.png)
+
+Подтверждение и готовая запись:
+
+![Подтверждение записи](docs/page-confirm.png)
+![Запись создана](docs/page-done.png)
+
+Мои записи и отзывы:
+
+![Мои записи](docs/page-my-appointments.png)
+![Форма отзыва](docs/page-review.png)
+
+Регистрация и профиль:
+
+![Регистрация](docs/page-register.png)
+![Профиль](docs/page-profile.jpg)
 
 ## Защита от двойного бронирования
 
@@ -30,7 +54,7 @@ Backend-сервис для записи клиентов к мастерам: �
 1. **Транзакция + `select_for_update`** — при создании записи строка мастера/слота блокируется на время транзакции, второй запрос ждёт и видит уже занятое время.
 2. **`ExclusionConstraint` в PostgreSQL** — на уровне БД запрещает пересечение временных интервалов для одного мастера, даже если проверка в коде не сработала.
 
-Если слот занят, API возвращает `409 Conflict` (`{"detail": "Это время недоступно"}`). Гонка проверяется двухпоточным тестом в `pytest` (всего 38 тестов, покрытие ~84%).
+Если слот занят, API возвращает `409 Conflict` (`{"detail": "Это время недоступно"}`). Гонка проверяется двухпоточным тестом в `pytest` (всего 57 тестов, покрытие ~88%).
 
 ## API и Swagger
 
@@ -44,20 +68,17 @@ Backend-сервис для записи клиентов к мастерам: �
 
 ```
 Браузер / Swagger UI
-│
-▼
+        │
+        ▼
 Django + DRF (views / serializers)
-│
-├── core.services (расчёт слотов, создание записи)
-│
-▼
+        │
+        ├── core.services (расчёт слотов, создание записи)
+        │
+        ▼
 PostgreSQL (ExclusionConstraint, select_for_update)
-│
-▼
-WhiteNoise (статика) · Gunicorn (WSGI) · Render
-
-text
 ```
+
+Статика отдаётся через WhiteNoise, приложение запускает Gunicorn, хостинг Render.
 
 
 ## Технологии
@@ -69,23 +90,26 @@ Python, Django, Django REST Framework, drf-spectacular, PostgreSQL, pytest, Dock
 - Напоминания через Celery и Redis
 
 ## Запуск через Docker
-```
 
 Нужен установленный Docker Desktop.
+
+```bash
 git clone https://github.com/nurtilekzantoroev0-spec/barbershop.git
 cd barbershop
 docker compose up --build
+```
 
 После запуска откройте http://localhost:8000/api/docs/ (Swagger) или http://localhost:8000/book/.
 
 При запуске автоматически применяются миграции и загружаются демо-данные (мастера, услуги, расписание) из `booking/fixtures/demo_data.json`. Повторный запуск не создаёт дублей.
 
 Чтобы войти в админку (`/admin/`), создайте администратора:
-docker compose exec web python manage.py createsuperuser
 
+```bash
+docker compose exec web python manage.py createsuperuser
+```
 
 Остановить проект: `docker compose down`.
-```
 
 ## Запуск без Docker
 

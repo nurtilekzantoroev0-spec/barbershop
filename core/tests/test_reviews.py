@@ -193,3 +193,40 @@ def test_review_on_appointment_without_owner_returns_403(api_client, user, maste
 
     assert response.status_code == 403
     assert Review.objects.count() == 0
+    
+def make_completed(master, service, user, hour):
+    start = at(hour)
+    return Appointment.objects.create(
+        master=master,
+        service=service,
+        user=user,
+        client_name="Клиент",
+        client_phone=PHONE,
+        start_at=start,
+        end_at=start + dt.timedelta(hours=1),
+        status="completed",
+    )
+
+
+def get_master_data(api_client, master_id):
+    response = api_client.get("/api/masters/")
+    assert response.status_code == 200
+    data = response.json()
+    items = data["results"] if isinstance(data, dict) else data
+    return next(m for m in items if m["id"] == master_id)
+
+
+def test_master_without_reviews(api_client, master):
+    data = get_master_data(api_client, master.id)
+    assert data["reviews_count"] == 0
+    assert data["rating"] is None
+
+
+def test_master_rating_and_reviews_count(api_client, master, service, user):
+    for hour, rating in [(10, 5), (11, 4)]:
+        appt = make_completed(master, service, user, hour)
+        Review.objects.create(appointment=appt, master=master, rating=rating, text="Ок")
+
+    data = get_master_data(api_client, master.id)
+    assert data["reviews_count"] == 2
+    assert data["rating"] == pytest.approx(4.5)

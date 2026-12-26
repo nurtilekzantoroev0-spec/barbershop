@@ -23,7 +23,7 @@ urlpatterns = [
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("", RedirectView.as_view(url="/book/", permanent=False), name="home"),
     path("api/reviews/", ReviewCreateView.as_view(), name="review-create"),
-    path("my/", my_appointments_page, name="my-appointments"),
+    path("my/", my_appointments_page, name="my-appointments-page"),
     path("review/<int:appointment_id>/", review_page, name="review-page"),
 ]
 

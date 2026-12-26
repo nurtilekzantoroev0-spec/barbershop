@@ -254,7 +254,7 @@ def review_page(request, appointment_id):
     appointment = get_object_or_404(Appointment, id=appointment_id, user=request.user)
 
     if appointment.status != "completed" or hasattr(appointment, "review"):
-        return redirect("my-appointments")
+        return redirect("my-appointments-page")
 
     error = None
     if request.method == "POST":
@@ -270,7 +270,7 @@ def review_page(request, appointment_id):
                 rating=rating,
                 text=request.POST.get("text", "").strip(),
             )
-            return redirect("my-appointments")
+            return redirect("my-appointments-page")
         error = "Выберите оценку от 1 до 5"
 
     return render(request, "booking/review_form.html", {"appointment": appointment, "error": error})
